@@ -1,4 +1,13 @@
-export const BUDGETS = ["Below ₹2 lakh", "₹30K – ₹1 lakh", "₹1 lakh – ₹3 lakh", "₹4 lakh – ₹10 lakh", "₹10 lakh+", "Not sure yet"] as const;
+export const BUDGETS = [
+  "₹32,000 – ₹50,000",
+  "₹50,000 – ₹1 lakh",
+  "₹1 lakh – ₹3 lakh",
+  "₹3 lakh – ₹5 lakh",
+  "₹5 lakh – ₹10 lakh",
+  "₹10 lakh – ₹20 lakh",
+  "₹20 lakh+",
+  "Not sure yet",
+] as const;
 
 export type ContactField = "name" | "email" | "company" | "budget" | "message";
 

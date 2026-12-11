@@ -186,9 +186,11 @@ section[id], footer[id] { scroll-margin-top: 0; }
 .footer-wordmark {
   position: relative;
   isolation: isolate;
-  height: clamp(6.5rem, 22vw, 20rem);
+  display: grid;
+  place-items: center;
+  min-height: clamp(6rem, 22vw, 17rem);
   margin: clamp(1.5rem, 4vw, 3rem) 0 0;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
 }
 .footer-wordmark::before {
@@ -209,7 +211,7 @@ section[id], footer[id] { scroll-margin-top: 0; }
 .footer-wordmark-type {
   position: absolute;
   left: 50%;
-  bottom: .05em;
+  bottom: 0;
   width: max-content;
   margin: 0;
   white-space: nowrap;
@@ -218,12 +220,12 @@ section[id], footer[id] { scroll-margin-top: 0; }
   background-clip: text;
   -webkit-background-clip: text;
   font-family: var(--font-sans);
-  font-size: clamp(4rem, 22vw, 20rem);
+  font-size: clamp(3.5rem, 19vw, 16rem);
   font-weight: 800;
   letter-spacing: -.085em;
-  line-height: .92;
+  line-height: 1;
   opacity: .3;
-  transform: translate(-50%, 1.5rem);
+  transform: translate(-50%, 1rem);
   filter: drop-shadow(0 0 22px rgba(74, 222, 128, .1));
 }
 .footer-wordmark-type::after {
@@ -244,7 +246,7 @@ section[id], footer[id] { scroll-margin-top: 0; }
 .footer-wordmark[data-running="true"]::before { animation-play-state: running; }
 .footer-wordmark[data-running="true"] .footer-wordmark-type::after { animation-play-state: running; }
 @keyframes footer-wordmark-reveal {
-  from { opacity: .3; transform: translate(-50%, 1.5rem); }
+  from { opacity: .3; transform: translate(-50%, 1rem); }
   to { opacity: .92; transform: translate(-50%, 0); }
 }
 @keyframes footer-wordmark-glow {
