@@ -3,6 +3,7 @@ import { BreakIn } from "@/components/sections/BreakIn";
 import { Contact } from "@/components/sections/Contact";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { DeliveryLoop } from "@/components/sections/DeliveryLoop";
+import { EngineeringShowcase } from "@/components/sections/EngineeringShowcase";
 import { Hero } from "@/components/sections/Hero";
 import { Industries } from "@/components/sections/Industries";
 import { Intro } from "@/components/sections/Intro";
@@ -21,6 +22,7 @@ export default function Home() {
       <TrustStrip />
       <Intro />
       <Services />
+      <EngineeringShowcase />
       <Industries />
       <Work />
       <Trace />
