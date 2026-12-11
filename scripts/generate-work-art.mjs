@@ -63,7 +63,7 @@ function ledger() {
     const h = 80 + r() * 260 + i * 10;
     bars += `<rect x="${780 + i * 36}" y="${620 - h}" width="22" height="${h}" rx="6" fill="url(#l-line)" fill-opacity="${0.35 + i * 0.05}"/>`;
   }
-  const label = `<text x="780" y="170" font-family="monospace" font-size="15" fill="#91adbf" letter-spacing="2">NET BALANCE</text><text x="780" y="236" font-family="monospace" font-size="56" fill="#f0f6fa">$1.4B</text><path d="M780 640H1200" stroke="#fff" stroke-opacity=".15"/>`;
+  const label = `<text x="780" y="170" font-family="monospace" font-size="15" fill="#91adbf" letter-spacing="2">NET BALANCE</text><text x="780" y="236" font-family="monospace" font-size="56" fill="#f0f6fa">₹1.4B</text><path d="M780 640H1200" stroke="#fff" stroke-opacity=".15"/>`;
   return wrap(defs("l", "#d4af37", "#22c55e") + rows + bars + label, "Abstract ledger and balance chart");
 }
 

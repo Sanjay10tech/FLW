@@ -69,6 +69,31 @@ body {
 
 h1, h2, h3, h4 { font-family: var(--font-mono); }
 
+/* Keep the shared navigation scrim below menus and above the page content. */
+.nav-background-overlay {
+  background: rgba(1, 8, 10, .48);
+  opacity: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px) brightness(.72);
+  backdrop-filter: blur(10px) brightness(.72);
+}
+.nav-background-overlay[data-active="true"] { opacity: 1; pointer-events: auto; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-background-overlay { background: rgba(1, 8, 10, .72); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-background-overlay { transition-duration: 0ms; }
+}
+
+/* Live, pointer-transparent Three.js cube field behind the homepage hero. */
+.hero-cube-scene { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; opacity: .42; transition: opacity .5s ease; }
+.hero-cube-canvas { display: block; width: 100%; height: 100%; }
+.hero-cube-scene[data-state="loading"] { opacity: .48; }
+.hero-cube-scene[data-state="fallback"] { opacity: .52; background: radial-gradient(ellipse at 72% 44%,rgba(22,163,74,.16),transparent 50%); }
+.hero-cube-scene[data-state="fallback"]::after { position: absolute; inset: 0; content: ""; background-image: radial-gradient(rgba(74,222,128,.22) .7px,transparent .7px); background-size: 38px 38px; mask-image: radial-gradient(ellipse at 72% 45%,#000,transparent 60%); }
+@media (max-width: 767px) { .hero-cube-scene { opacity: .42; } }
+@media (prefers-reduced-motion: reduce) { .hero-cube-scene { opacity: .45; } }
+
 :focus-visible {
   outline: 2px solid var(--color-gold-400);
   outline-offset: 3px;
@@ -1037,6 +1062,11 @@ section[id], footer[id] { scroll-margin-top: 0; }
   .labs-subscribe-button { grid-column: 1; margin-top: 5px; }
   .labs-pixel-footer { padding-right: 20px; padding-left: 20px; }
   .labs-pixel-footer-bottom { flex-wrap: wrap; }
+}
+@media (max-width: 359px) {
+  .labs-team-grid { grid-template-columns: 1fr; gap: 12px; }
+  .labs-team-card-content { padding: 14px; }
+  .labs-team-card h3 { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .labs-page *, .labs-page *::before, .labs-page *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }

@@ -11,7 +11,7 @@ const viewports = [
   { w: 820, h: 1180 },
   { w: 390, h: 844 },
 ];
-const ids = ["home", "services", "industries", "work", "about", "process", "testimonials", "careers", "contact"];
+const ids = ["home", "services", "industries", "work", "trace", "applications", "loop", "research", "about", "process", "testimonials", "contact"];
 const report = { failures: [], notes: [], viewports: {} };
 const fail = (m) => report.failures.push(m);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -90,8 +90,17 @@ for (const vp of viewports) {
   if (r.cls > 0.1) fail(`${tag}: CLS ${r.cls}`);
 
   // Nav
-  if (vp.w >= 1024) {
-    for (const href of ["services", "industries", "work", "about", "process", "careers", "contact"]) {
+  if (vp.w >= 1360) {
+    for (const menu of ["services", "industries", "solutions", "platform", "work", "about", "process"]) {
+      const trigger = page.locator(`#menu-trigger-${menu}`);
+      await trigger.click();
+      await sleep(250);
+      if ((await trigger.getAttribute("aria-expanded")) !== "true") fail(`menu ${menu}: did not open`);
+      await trigger.click();
+      await sleep(250);
+      if ((await trigger.getAttribute("aria-expanded")) !== "false") fail(`menu ${menu}: did not close`);
+    }
+    for (const href of ["contact"]) {
       await page.evaluate(() => window.scrollTo(0, 0));
       await sleep(500);
       await page.locator(`header a[href="#${href}"]:visible`).first().click();
@@ -119,9 +128,9 @@ for (const vp of viewports) {
     if ((await toggle.getAttribute("aria-expanded")) !== "false") fail(`${tag}: Escape did not close menu`);
     await toggle.click();
     await sleep(700);
-    await page.locator("#mobile-menu a[href='#careers']").click();
+    await page.locator("#mobile-menu a[href='#process']").click();
     await sleep(2500);
-    const res = await page.evaluate(() => ({ exp: document.getElementById("menu-toggle").getAttribute("aria-expanded"), top: document.getElementById("careers").getBoundingClientRect().top }));
+    const res = await page.evaluate(() => ({ exp: document.getElementById("menu-toggle").getAttribute("aria-expanded"), top: document.getElementById("process").getBoundingClientRect().top }));
     if (res.exp !== "false" || Math.abs(res.top) > 140) fail(`${tag}: menu link nav ${JSON.stringify(res)}`);
     r.menuLink = res;
   }
@@ -139,7 +148,7 @@ for (const vp of viewports) {
   await page.locator("#contact").screenshot({ path: `${OUT}${tag}-form-invalid.png` });
   await page.fill("#contact-name", "Ada Lovelace");
   await page.fill("#contact-email", "not-an-email");
-  await page.selectOption("#contact-budget", "$25k-$75k");
+  await page.selectOption("#contact-budget", "₹1 lakh – ₹3 lakh");
   await page.fill("#contact-message", "too short");
   await page.locator("button[type=submit]").click();
   await sleep(400);
@@ -159,7 +168,7 @@ for (const vp of viewports) {
   await jump(page, "contact");
   await page.fill("#contact-name", "Ada Lovelace");
   await page.fill("#contact-email", "ada@example.com");
-  await page.selectOption("#contact-budget", "$200k+");
+  await page.selectOption("#contact-budget", "₹10 lakh+");
   await page.fill("#contact-message", "We need a payments platform built within the next quarter.");
   await page.locator("button[type=submit]").click();
   await sleep(700);
@@ -185,7 +194,7 @@ for (const vp of viewports) {
 
 // API checks
 const post = (body, headers = { "content-type": "application/json" }) => fetch(`${BASE}/api/contact`, { method: "POST", headers, body });
-const good = { name: "Ada Lovelace", email: "ada@example.com", company: "", budget: "$200k+", message: "We need a payments platform built within the next quarter." };
+const good = { name: "Ada Lovelace", email: "ada@example.com", company: "", budget: "₹10 lakh+", message: "We need a payments platform built within the next quarter." };
 const api = {};
 api.valid = (await post(JSON.stringify(good))).status;
 api.invalid = (await post(JSON.stringify({ ...good, email: "x" }))).status;

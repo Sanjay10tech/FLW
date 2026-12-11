@@ -11,6 +11,7 @@ import type { MegaMenuKey } from "@/lib/types";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavMegaMenu } from "./NavMegaMenu";
+import { NavBackgroundOverlay } from "./NavBackgroundOverlay";
 
 const ids = [...navLinks.map((l) => l.id), navCta.id];
 
@@ -169,6 +170,13 @@ export function Navbar() {
 
   return (
     <>
+      <NavBackgroundOverlay
+        active={mobileOpen || openMega !== null}
+        onClose={() => {
+          setMobileOpen(false);
+          setOpenMega(null);
+        }}
+      />
       <header
         ref={headerRef}
         onFocusCapture={() => setHidden(false)}

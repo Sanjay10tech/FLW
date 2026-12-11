@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { CountUp } from "@/components/ui/CountUp";
 import { GlowBackground } from "@/components/ui/GlowBackground";
+import { HeroCubeScene } from "@/components/sections/HeroCubeScene";
 import { Terminal } from "@/components/ui/Terminal";
 import { heroStats } from "@/data/stats";
 
@@ -20,7 +21,8 @@ export function Hero() {
       className="relative flex min-h-svh flex-col overflow-hidden bg-ink-950 pt-32 text-fog"
     >
       <GlowBackground />
-      <div className="container-x relative flex flex-1 flex-col justify-center pb-16 pt-6 lg:pb-24">
+      <HeroCubeScene />
+      <div className="container-x relative z-10 flex flex-1 flex-col justify-center pb-16 pt-6 lg:pb-24">
         <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
           <div>
             <p

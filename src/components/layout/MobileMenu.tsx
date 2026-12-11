@@ -70,7 +70,7 @@ export function MobileMenu({ open, active, onNavigate, onClose }: Props) {
         if (target instanceof Element && !target.closest("a, button")) onClose();
       }}
       className={cn(
-        "fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink-950/98 px-6 pb-10 pt-28 backdrop-blur-xl transition-[opacity,visibility] duration-500 ease-out-expo min-[1360px]:hidden",
+        "fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink-950/84 px-6 pb-10 pt-28 backdrop-blur-xl transition-[opacity,visibility] duration-500 ease-out-expo min-[1360px]:hidden",
         open ? "visible opacity-100" : "invisible opacity-0",
       )}
     >

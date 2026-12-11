@@ -39,7 +39,7 @@ scripts/               Playwright screenshot and check script
 
 Status codes: 200 accepted (also returned for honeypot hits), 400 invalid JSON, 405 wrong method (`Allow: POST`), 413 body over 10 KB, 415 not `application/json`, 422 field errors, 429 more than 5 requests per minute (`Retry-After: 60`).
 
-To go live, replace the block marked `DELIVERY STUB` in `src/app/api/contact/route.ts` with a provider call (Resend, Postmark, SMTP, CRM webhook) and read the credentials from environment variables. The success message in the form promises a reply, so wire delivery before launch.
+To deliver enquiries, replace the block marked `DELIVERY STUB` in `src/app/api/contact/route.ts` with a provider call (Resend, Postmark, SMTP, CRM webhook) and read credentials from environment variables. Until then, the form clearly tells visitors that submissions are not delivered.
 
 Environment variables:
 
@@ -48,7 +48,7 @@ Environment variables:
 
 ## Caveats
 
-- Brand name, contact details, metrics and testimonials are fictional placeholders. Replace them in `src/data/`. Social profile links were removed because no real profiles exist; add them back to the footer when they do.
+- Some portfolio metrics and testimonials are illustrative. Replace them with verified project details before presenting them as factual claims. Social profile links were removed because no real profiles exist; add them back to the footer when they do.
 - Hero and About statistic counters render `0` until JavaScript runs (the final values are in the accessible text).
 - Images are generated or inline graphics; swap in real project imagery in `public/` as needed.
 - This is Next.js 16 with `cacheComponents`. Check `node_modules/next/dist/docs/` before changing routing or caching.
