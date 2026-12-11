@@ -21,24 +21,17 @@ export function Contact() {
             </SectionHeading>
           </div>
           <p data-reveal className="mt-5 max-w-md text-[16px] leading-[1.65] text-ink-cream/70">
-            {site.response} Share a few details and we will suggest a sensible first step, even if that step is not
-            working with us.
+            {site.response}
           </p>
           <ul className="mt-10 space-y-5">
-            {details.map(({ icon: Icon, label, value, href }) => (
+            {details.map(({ icon: Icon, label, value }) => (
               <li key={label} data-reveal className="flex gap-4">
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-gold-400/50 bg-cream-100 text-gold-600">
                   <Icon aria-hidden className="size-5" strokeWidth={1.75} />
                 </span>
                 <div>
                   <p className="mono-label text-ink-cream/70">{label}</p>
-                  {href ? (
-                    <a href={href} className="inline-flex min-h-11 items-center text-[16px] font-medium hover:text-gold-600">
-                      {value}
-                    </a>
-                  ) : (
-                    <p className="mt-0.5 max-w-xs text-[16px] font-medium">{value}</p>
-                  )}
+                  <p className="mt-0.5 max-w-xs text-[16px] font-medium">{value}</p>
                 </div>
               </li>
             ))}
