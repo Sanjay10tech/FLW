@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { labPrinciples, labResearch, labTeam } from "@/data/labs";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { Logo } from "@/components/layout/Logo";
 
 function LinkedInMark({ size = 16 }: { size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.7H7v10.9H3.4V9.7Zm5.8 0h3.4v1.5h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.3 4.3 5.3v6h-3.6v-5.3c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.4H9.2V9.7Z"/></svg>;
@@ -95,47 +94,6 @@ function NewsletterForm() {
   </form>;
 }
 
-const pixelLetters = [
-  ["1000000","1000000","1000000","1000000","1000000","1000000","1000000","1000000","1111111"],
-  ["0011100","0110110","1100011","1100011","1111111","1100011","1100011","1100011","1100011"],
-  ["1111110","1100011","1100011","1111110","1100011","1100011","1100011","1100011","1111110"],
-  ["0111110","1100011","1100000","0111110","0000011","0000011","1100011","1100011","0111110"],
-];
-
-function PixelLabsFooter() {
-  const ref = useRef<HTMLElement>(null);
-  const [running,setRunning] = useState(false);
-  useEffect(()=>{
-    const root=ref.current;
-    if(!root)return;
-    const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
-    if(motion.matches){setRunning(true);return;}
-    const observer=new IntersectionObserver(([entry])=>{
-      if(entry.isIntersecting){setRunning(true);observer.disconnect();}
-    },{threshold:.18});
-    observer.observe(root);
-    return()=>observer.disconnect();
-  },[]);
-  const pixels=pixelLetters.flatMap((letter,letterIndex)=>letter.flatMap((row,rowIndex)=>row.split("").flatMap((bit,columnIndex)=>bit==="1"?[{x:letterIndex*156+12+columnIndex*20,y:7+rowIndex*20,delay:(rowIndex*34+columnIndex*15+letterIndex*35)}]:[])));
-  return <section ref={ref} className={`labs-pixel-footer ${running?"is-running":""}`} aria-label="QUB AI Labs footer">
-    <div className="labs-pixel-footer-inner">
-      <div className="labs-wordmark-wrap">
-        <p className="labs-pixel-kicker">QUB AI / EXPERIMENTS IN PROGRESS</p>
-        <svg className="labs-pixel-wordmark" viewBox="0 0 640 190" role="img" aria-label="LABS">
-          <title>LABS</title>
-          {pixels.map((pixel,index)=><rect key={index} className="labs-pixel" x={pixel.x} y={pixel.y} width="16" height="16" rx="2" style={{"--pixel-delay":`${pixel.delay}ms`} as React.CSSProperties}/>)}
-        </svg>
-      </div>
-      <div className="labs-pixel-social" aria-label="Social profile link placeholders">
-        <span className="labs-social-placeholder" role="img" aria-label="LinkedIn link placeholder"><LinkedInMark size={17}/></span>
-        <span className="labs-social-placeholder" role="img" aria-label="GitHub link placeholder"><GitHubMark size={17}/></span>
-        <span className="labs-social-label">PROFILE LINKS TO BE ADDED</span>
-      </div>
-    </div>
-    <div className="labs-pixel-footer-bottom"><Link href="/" aria-label="QUB AI home" className="inline-flex items-center"><Logo className="h-8 w-auto max-w-[96px]" /></Link><span>IDEAS IN MOTION · PRODUCTS IN PROGRESS</span><Link href="/#contact" aria-label="Contact QUB AI">CONTACT <ArrowUpRight size={13}/></Link></div>
-  </section>;
-}
-
 export function LabsPage() {
   const [activePrinciple,setActivePrinciple] = useState(0);
   return <div className="labs-page">
@@ -186,6 +144,5 @@ export function LabsPage() {
     </section>
 
     <section className="labs-newsletter section-y" aria-labelledby="labs-newsletter-heading"><div className="container-x"><div className="labs-newsletter-panel"><div className="labs-newsletter-copy"><p className="labs-kicker">SIGNAL / QUB AI LABS</p><h2 id="labs-newsletter-heading">GET QUB AI<br/>LABS UPDATES</h2><p>Get occasional updates about our engineering experiments, AI research, technical articles and product development insights.</p></div><NewsletterForm/></div></div></section>
-    <PixelLabsFooter/>
   </div>;
 }

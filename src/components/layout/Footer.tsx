@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { AnchorLink } from "@/components/ui/AnchorLink";
 import { footerColumns } from "@/data/footer";
 import { site } from "@/data/site";
@@ -11,43 +9,9 @@ import { BackToTop } from "./BackToTop";
 import { Logo } from "./Logo";
 
 function FooterWordmark() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const wordmark = ref.current;
-    if (!wordmark) return;
-
-    let visible = false;
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => {
-      wordmark.dataset.visible = String(visible || motionPreference.matches);
-      wordmark.dataset.running = String(visible && !motionPreference.matches);
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncMotion();
-    }, { threshold: 0.08 });
-
-    syncMotion();
-    observer.observe(wordmark);
-    motionPreference.addEventListener("change", syncMotion);
-
-    return () => {
-      observer.disconnect();
-      motionPreference.removeEventListener("change", syncMotion);
-    };
-  }, []);
-
   return (
-    <div ref={ref} className="footer-wordmark" data-visible="false" data-running="false" aria-hidden="true">
-      <Image
-        src="/brand/qub-ai-logo.webp"
-        alt=""
-        width={2172}
-        height={724}
-        unoptimized
-        className="footer-wordmark-image"
-      />
+    <div className="footer-wordmark" aria-hidden="true">
+      <p className="footer-wordmark-type" data-text="QUB AI">QUB AI</p>
     </div>
   );
 }

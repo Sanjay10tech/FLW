@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const points = [
-  { n: "01", title: "Senior-only teams", text: "Every engineer has 8+ years shipping production systems." },
+  { n: "01", title: "Senior-only teams", text: "Every engineer has 4+ years shipping production systems." },
   { n: "02", title: "Weekly working software", text: "Demos on staging every Friday, not slide decks." },
   { n: "03", title: "You own everything", text: "Code, infrastructure and documentation are yours from day one." },
 ];
