@@ -183,7 +183,7 @@ export function Navbar() {
         ref={headerRef}
         onFocusCapture={() => setHidden(false)}
         className={cn(
-          "fixed inset-x-0 top-4 z-50 flex justify-center px-4 transition-transform duration-500 ease-out-expo",
+          "fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-50 flex justify-center px-4 transition-transform duration-500 ease-out-expo min-[1360px]:top-4",
           hidden && !mobileOpen && !openMega ? "-translate-y-[calc(100%+24px)]" : "translate-y-0",
         )}
       >

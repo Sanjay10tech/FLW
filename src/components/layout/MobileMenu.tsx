@@ -65,26 +65,18 @@ export function MobileMenu({ open, active, onNavigate, onClose }: Props) {
       aria-label="Site menu"
       aria-hidden={!open}
       inert={!open}
-      onPointerDown={(event) => {
-        const target = event.target;
-        if (target instanceof Element && !target.closest("a, button")) onClose();
-      }}
       className={cn(
-        "fixed inset-x-0 top-0 z-40 flex h-[100dvh] max-h-[100dvh] flex-col overflow-x-hidden overflow-y-auto overscroll-y-contain bg-ink-950/84 px-6 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-[calc(7rem+env(safe-area-inset-top))] [-webkit-overflow-scrolling:touch] [touch-action:pan-y] backdrop-blur-xl transition-[opacity,visibility] duration-500 ease-out-expo min-[1360px]:hidden",
-        open ? "visible opacity-100" : "invisible opacity-0",
+        "fixed inset-x-3 top-[calc(5rem+env(safe-area-inset-top))] bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex min-h-0 flex-col overflow-x-hidden overflow-y-auto overscroll-y-contain rounded-2xl border border-white/12 bg-ink-950/96 px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-2 shadow-[0_20px_80px_-20px_rgba(0,0,0,0.9)] [-webkit-overflow-scrolling:touch] [touch-action:pan-y] backdrop-blur-xl transition-[opacity,transform,visibility] duration-300 ease-out-expo motion-reduce:transition-none min-[1360px]:hidden",
+        open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0 pointer-events-none",
       )}
     >
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[520px] -translate-x-1/2 rounded-full bg-glow/20 blur-[110px]" />
       <nav aria-label="Mobile" className="relative flex shrink-0 flex-col">
         <ul className="flex flex-col">
-          {links.map((l, i) => (
+          {links.map((l) => (
             <li
               key={l.id}
-              className={cn(
-                "border-b border-white/8 transition-[opacity,transform] duration-500 ease-out-expo",
-                open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
-              )}
-              style={{ transitionDelay: open ? `${120 + i * 55}ms` : "0ms" }}
+              className="border-b border-white/8 transition-colors duration-200"
             >
               {l.menu ? (
                 <>
@@ -94,11 +86,11 @@ export function MobileMenu({ open, active, onNavigate, onClose }: Props) {
                     aria-controls={`mobile-menu-${l.menu}`}
                     onClick={() => setExpandedMenu((current) => current === l.menu ? null : l.menu ?? null)}
                     className={cn(
-                      "flex min-h-[64px] w-full items-center justify-between py-4 text-left text-[28px] font-medium tracking-tight focus-visible:outline-2 focus-visible:outline-mint",
+                      "flex min-h-12 w-full items-center justify-between py-2.5 text-left text-[16px] font-medium tracking-tight focus-visible:outline-2 focus-visible:outline-mint",
                       active === l.id || expandedMenu === l.menu ? "text-gold-300" : "text-fog",
                     )}
                   >
-                    {l.label}<ChevronDown aria-hidden className={cn("size-5 text-slate-300 transition-transform", expandedMenu === l.menu && "rotate-180")} />
+                    {l.label}<ChevronDown aria-hidden className={cn("size-4 text-slate-300 transition-transform", expandedMenu === l.menu && "rotate-180")} />
                   </button>
                   {expandedMenu === l.menu && <div id={`mobile-menu-${l.menu}`} className="pb-4"><MegaMenuMobileLinks menu={l.menu} onNavigate={onNavigate} /></div>}
                 </>
@@ -108,11 +100,11 @@ export function MobileMenu({ open, active, onNavigate, onClose }: Props) {
                   onClick={(e) => onNavigate(e, l.href)}
                   aria-current={active === l.id ? "true" : undefined}
                   className={cn(
-                    "flex items-center justify-between py-4 text-[28px] font-medium tracking-tight",
+                    "flex min-h-12 items-center justify-between py-2.5 text-[16px] font-medium tracking-tight",
                     active === l.id ? "text-gold-300" : "text-fog",
                   )}
                 >
-                  {l.label}<ArrowUpRight aria-hidden className="size-5 text-slate-300" />
+                  {l.label}<ArrowUpRight aria-hidden className="size-4 text-slate-300" />
                 </a>
               )}
             </li>

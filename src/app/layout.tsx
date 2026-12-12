@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { CookieConsent } from "@/components/privacy/CookieConsent";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: {
           {children}
         </main>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );

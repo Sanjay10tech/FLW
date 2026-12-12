@@ -7,6 +7,7 @@ import { footerColumns } from "@/data/footer";
 import { site } from "@/data/site";
 import { BackToTop } from "./BackToTop";
 import { Logo } from "./Logo";
+import { openCookiePreferences } from "@/lib/cookie-consent";
 
 function FooterWordmark() {
   return (
@@ -65,6 +66,9 @@ export function Footer() {
             <Link href="/#contact" className="inline-flex min-h-11 items-center font-mono text-[14px] uppercase leading-snug tracking-[0.06em] text-slate-300 hover:text-gold-300">
               Contact
             </Link>
+            <button type="button" onClick={openCookiePreferences} className="inline-flex min-h-11 items-center font-mono text-[14px] uppercase leading-snug tracking-[0.06em] text-slate-300 hover:text-gold-300">
+              Cookie Preferences
+            </button>
             <BackToTop />
           </div>
         </div>
