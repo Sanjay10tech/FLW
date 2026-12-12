@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { AnchorLink } from "@/components/ui/AnchorLink";
 import { footerColumns } from "@/data/footer";
 import { site } from "@/data/site";
@@ -39,7 +40,14 @@ function FooterWordmark() {
 
   return (
     <div ref={ref} className="footer-wordmark" data-visible="false" data-running="false" aria-hidden="true">
-      <p className="footer-wordmark-type" data-text="QUB AI">QUB AI</p>
+      <Image
+        src="/brand/qub-ai-logo.webp"
+        alt=""
+        width={2172}
+        height={724}
+        unoptimized
+        className="footer-wordmark-image"
+      />
     </div>
   );
 }
@@ -53,7 +61,7 @@ export function Footer() {
       <div className="container-x">
         <div className="grid gap-12 xl:grid-cols-[1.2fr_2.8fr] xl:gap-14">
           <div className="max-w-[400px]">
-            <Logo labelClassName="text-[21px] tracking-[0.1em]" markClassName="size-8" />
+            <Logo className="h-12 w-auto max-w-[180px]" />
             <p className="mt-5 text-[16px] leading-[1.75] text-slate-300">{site.description}</p>
           </div>
 

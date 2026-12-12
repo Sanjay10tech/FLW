@@ -1,10 +1,10 @@
 import type { Stat } from "@/lib/types";
 
 export const heroStats: Stat[] = [
-  { value: 120, suffix: "+", label: "Products shipped" },
-  { value: 9, suffix: " yrs", label: "Building together" },
+  { value: 10, suffix: "+", label: "Products shipped" },
+  { value: 6, suffix: " yrs", label: "Building together" },
   { value: 99.98, suffix: "%", decimals: 2, label: "Average uptime" },
-  { value: 38, label: "Senior engineers" },
+  { value: 5, suffix: "+", label: "Senior engineers" },
 ];
 
 export const aboutStats: Stat[] = [

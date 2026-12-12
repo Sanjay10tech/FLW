@@ -70,12 +70,12 @@ export function MobileMenu({ open, active, onNavigate, onClose }: Props) {
         if (target instanceof Element && !target.closest("a, button")) onClose();
       }}
       className={cn(
-        "fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink-950/84 px-6 pb-10 pt-28 backdrop-blur-xl transition-[opacity,visibility] duration-500 ease-out-expo min-[1360px]:hidden",
+        "fixed inset-x-0 top-0 z-40 flex h-[100dvh] max-h-[100dvh] flex-col overflow-x-hidden overflow-y-auto overscroll-y-contain bg-ink-950/84 px-6 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-[calc(7rem+env(safe-area-inset-top))] [-webkit-overflow-scrolling:touch] [touch-action:pan-y] backdrop-blur-xl transition-[opacity,visibility] duration-500 ease-out-expo min-[1360px]:hidden",
         open ? "visible opacity-100" : "invisible opacity-0",
       )}
     >
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[520px] -translate-x-1/2 rounded-full bg-glow/20 blur-[110px]" />
-      <nav aria-label="Mobile" className="relative flex flex-1 flex-col justify-center">
+      <nav aria-label="Mobile" className="relative flex shrink-0 flex-col">
         <ul className="flex flex-col">
           {links.map((l, i) => (
             <li

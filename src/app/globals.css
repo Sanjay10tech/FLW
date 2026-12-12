@@ -238,48 +238,21 @@ section[id], footer[id] { scroll-margin-top: 0; }
   transform: translateX(-50%) scale(.94);
   animation: footer-wordmark-glow 14s ease-in-out infinite paused;
 }
-.footer-wordmark-type {
+.footer-wordmark-image {
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: max-content;
-  margin: 0;
-  white-space: nowrap;
-  color: transparent;
-  background-image: linear-gradient(105deg, #caff70 0%, #61f0ad 23%, #67e9f4 48%, #78a7ff 72%, #d0a5ff 100%);
-  background-size: 260% 100%;
-  background-position: 0% 50%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  font-family: var(--font-sans);
-  font-size: clamp(3.5rem, 19vw, 16rem);
-  font-weight: 800;
-  letter-spacing: -.085em;
-  line-height: 1;
+  width: min(88vw, 820px);
+  height: auto;
   opacity: .3;
   transform: translate(-50%, 1rem);
   filter: drop-shadow(0 0 18px rgba(74, 222, 128, .11));
-  animation: footer-wordmark-colors 20s ease-in-out infinite paused;
 }
-.footer-wordmark-type::after {
-  position: absolute;
-  inset: 0;
-  content: attr(data-text);
-  color: transparent;
-  background: linear-gradient(105deg, transparent 34%, rgba(74, 222, 128, .04) 42%, rgba(191, 255, 207, .78) 49%, rgba(74, 222, 128, .16) 54%, transparent 63%);
-  background-size: 260% 100%;
-  background-position: 100% 0;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: footer-wordmark-sweep 12s ease-in-out infinite paused;
-}
-.footer-wordmark[data-visible="true"] .footer-wordmark-type {
-  animation: footer-wordmark-reveal 1.15s cubic-bezier(.22, 1, .36, 1) both,
-    footer-wordmark-colors 20s ease-in-out infinite paused;
+.footer-wordmark[data-visible="true"] .footer-wordmark-image {
+  animation: footer-wordmark-reveal 1.15s cubic-bezier(.22, 1, .36, 1) both;
 }
 .footer-wordmark[data-running="true"]::before { animation-play-state: running; }
-.footer-wordmark[data-running="true"] .footer-wordmark-type,
-.footer-wordmark[data-running="true"] .footer-wordmark-type::after { animation-play-state: running; }
+.footer-wordmark[data-running="true"] .footer-wordmark-image { animation-play-state: running; }
 @keyframes footer-wordmark-reveal {
   from { opacity: .3; transform: translate(-50%, 1rem); }
   to { opacity: .92; transform: translate(-50%, 0); }
@@ -288,19 +261,10 @@ section[id], footer[id] { scroll-margin-top: 0; }
   0%, 100% { opacity: .3; transform: translateX(-54%) scale(.92); }
   50% { opacity: .65; transform: translateX(-46%) scale(1.08); }
 }
-@keyframes footer-wordmark-sweep {
-  0%, 18% { background-position: 100% 0; }
-  82%, 100% { background-position: 0% 0; }
-}
-@keyframes footer-wordmark-colors {
-  0%, 100% { background-position: 0% 50%; filter: drop-shadow(0 0 16px rgba(95, 255, 132, .12)); }
-  50% { background-position: 100% 50%; filter: drop-shadow(0 0 20px rgba(100, 184, 255, .15)); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .footer-wordmark-type { opacity: .92; transform: translate(-50%, 0); }
-  .footer-wordmark-type { background-position: 50% 50%; }
-  .footer-wordmark[data-visible="true"] .footer-wordmark-type { animation: none !important; }
-  .footer-wordmark::before, .footer-wordmark-type::after { animation: none !important; }
+  .footer-wordmark-image { opacity: .92; transform: translate(-50%, 0); }
+  .footer-wordmark[data-visible="true"] .footer-wordmark-image { animation: none !important; }
+  .footer-wordmark::before { animation: none !important; }
 }
 
 @utility container-x {

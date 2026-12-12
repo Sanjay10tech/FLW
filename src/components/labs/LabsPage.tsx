@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { labPrinciples, labResearch, labTeam } from "@/data/labs";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { Logo } from "@/components/layout/Logo";
 
 function LinkedInMark({ size = 16 }: { size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.7H7v10.9H3.4V9.7Zm5.8 0h3.4v1.5h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.3 4.3 5.3v6h-3.6v-5.3c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.4H9.2V9.7Z"/></svg>;
@@ -131,7 +132,7 @@ function PixelLabsFooter() {
         <span className="labs-social-label">PROFILE LINKS TO BE ADDED</span>
       </div>
     </div>
-    <div className="labs-pixel-footer-bottom"><Link href="/">QUB AI</Link><span>IDEAS IN MOTION · PRODUCTS IN PROGRESS</span><Link href="/#contact" aria-label="Contact QUB AI">CONTACT <ArrowUpRight size={13}/></Link></div>
+    <div className="labs-pixel-footer-bottom"><Link href="/" aria-label="QUB AI home" className="inline-flex items-center"><Logo className="h-8 w-auto max-w-[96px]" /></Link><span>IDEAS IN MOTION · PRODUCTS IN PROGRESS</span><Link href="/#contact" aria-label="Contact QUB AI">CONTACT <ArrowUpRight size={13}/></Link></div>
   </section>;
 }
 

@@ -66,12 +66,13 @@ export function Navbar() {
 
   useEffect(() => {
     const lenis = getLenis();
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
     if (mobileOpen) {
       lenis?.stop();
-      document.documentElement.style.overflow = "hidden";
+      root.style.overflow = "hidden";
     } else {
       lenis?.start();
-      document.documentElement.style.overflow = "";
     }
     // Make the page behind the open menu unreachable for keyboard and assistive tech.
     const behind = ["skip-link", "main"]
@@ -81,7 +82,8 @@ export function Navbar() {
     if (mobileOpen) behind.forEach((el) => el.setAttribute("inert", ""));
     return () => {
       behind.forEach((el) => el.removeAttribute("inert"));
-      document.documentElement.style.overflow = "";
+      root.style.overflow = previousOverflow;
+      if (mobileOpen) lenis?.start();
     };
   }, [mobileOpen]);
 

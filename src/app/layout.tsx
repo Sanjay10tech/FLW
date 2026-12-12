@@ -52,7 +52,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
-  logo: `${site.url}/icon.svg`,
+  logo: `${site.url}/brand/qub-ai-logo.webp`,
   description: site.description,
 };
 
