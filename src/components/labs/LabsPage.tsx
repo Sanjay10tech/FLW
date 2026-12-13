@@ -94,6 +94,54 @@ function NewsletterForm() {
   </form>;
 }
 
+const pixelLetters = [
+  ["1000000","1000000","1000000","1000000","1000000","1000000","1000000","1000000","1111111"],
+  ["0011100","0110110","1100011","1100011","1111111","1100011","1100011","1100011","1100011"],
+  ["1111110","1100011","1100011","1111110","1100011","1100011","1100011","1100011","1111110"],
+  ["0111110","1100011","1100000","0111110","0000011","0000011","1100011","1100011","0111110"],
+];
+
+function LabsPixelWordmark() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || reduceMotion) return;
+    if (!("IntersectionObserver" in window)) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    }, { threshold: 0.15, rootMargin: "0px 0px -4% 0px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [reduceMotion]);
+
+  const pixels = pixelLetters.flatMap((letter, letterIndex) => letter.flatMap((row, rowIndex) =>
+    row.split("").flatMap((bit, columnIndex) => bit === "1" ? [{
+      x: letterIndex * 156 + 12 + columnIndex * 20,
+      y: 7 + rowIndex * 20,
+      delay: rowIndex * 34 + columnIndex * 15 + letterIndex * 35,
+    }] : []),
+  ));
+
+  return (
+    <section ref={sectionRef} className={`labs-pixel-section ${isVisible ? "is-running" : ""}`} aria-label="LABS pixel wordmark">
+      <div className="labs-wordmark-wrap">
+        <p className="labs-pixel-kicker">QUB AI / EXPERIMENTS IN PROGRESS</p>
+        <svg className="labs-pixel-wordmark" viewBox="0 0 640 190" role="img" aria-label="LABS">
+          <title>LABS</title>
+          {pixels.map((pixel, index) => <rect key={index} className="labs-pixel" x={pixel.x} y={pixel.y} width="16" height="16" rx="2" style={{ "--pixel-delay": `${pixel.delay}ms` } as React.CSSProperties} />)}
+        </svg>
+      </div>
+    </section>
+  );
+}
+
 export function LabsPage() {
   const [activePrinciple,setActivePrinciple] = useState(0);
   return <div className="labs-page">
@@ -144,5 +192,6 @@ export function LabsPage() {
     </section>
 
     <section className="labs-newsletter section-y" aria-labelledby="labs-newsletter-heading"><div className="container-x"><div className="labs-newsletter-panel"><div className="labs-newsletter-copy"><p className="labs-kicker">SIGNAL / QUB AI LABS</p><h2 id="labs-newsletter-heading">GET QUB AI<br/>LABS UPDATES</h2><p>Get occasional updates about our engineering experiments, AI research, technical articles and product development insights.</p></div><NewsletterForm/></div></div></section>
+    <LabsPixelWordmark />
   </div>;
 }
