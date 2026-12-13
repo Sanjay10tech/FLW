@@ -28,7 +28,7 @@ export function BreakIn() {
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_52%_70%_at_20%_50%,rgba(34,197,94,0.10),transparent_70%)]" />
       <ScrollReveal className="container-x relative grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
         <div data-motion className="relative mx-auto w-full max-w-[650px]">
-          <div className="apps-grid relative grid grid-cols-3 gap-2.5 sm:gap-4">
+          <div className="apps-grid relative grid grid-cols-3 gap-2.5 max-[359px]:grid-cols-2 sm:gap-4">
             {capabilities.map(({ name, icon: Icon }, index) => {
               const isActive = activeCapability === index;
               return (
