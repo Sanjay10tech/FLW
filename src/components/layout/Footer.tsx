@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { AnchorLink } from "@/components/ui/AnchorLink";
 import { footerColumns } from "@/data/footer";
 import { site } from "@/data/site";
@@ -13,14 +12,7 @@ import { openCookiePreferences } from "@/lib/cookie-consent";
 function FooterWordmark() {
   return (
     <div className="footer-wordmark" aria-hidden="true">
-      <Image
-        src="/brand/qubs-ai-logo.png"
-        alt=""
-        width={2170}
-        height={725}
-        className="footer-wordmark-image"
-        unoptimized
-      />
+      <p className="footer-wordmark-type" data-text="QUB AI">QUB AI</p>
     </div>
   );
 }
