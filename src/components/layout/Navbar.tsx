@@ -199,7 +199,7 @@ export function Navbar() {
           <a
             href="#home"
             onClick={(e) => go(e, "#home")}
-            aria-label="QUB AI, back to top"
+            aria-label="QUBS AI, back to top"
             className="inline-flex min-h-11 items-center rounded-full"
           >
             <Logo />

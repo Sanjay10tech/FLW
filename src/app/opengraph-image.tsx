@@ -7,7 +7,7 @@ export const alt = `${site.name}: ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const logo = await readFile(join(process.cwd(), "public/brand/qub-ai-logo-social.png"));
+const logo = await readFile(join(process.cwd(), "public/brand/qubs-ai-logo.png"));
 
 /** 1200x630 social preview: dark technical background, green glow, gold rule, wordmark. */
 export default function Image() {
