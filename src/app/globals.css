@@ -207,7 +207,7 @@ h1, h2, h3, h4 { font-family: var(--font-mono); }
 
 section[id], footer[id] { scroll-margin-top: 0; }
 
-/* Oversized QUBS AI logo at the bottom of the global footer. */
+/* Oversized QUBS AI footer signature with a continuous five-colour light run. */
 .footer-wordmark {
   position: relative;
   isolation: isolate;
@@ -215,7 +215,7 @@ section[id], footer[id] { scroll-margin-top: 0; }
   place-items: center;
   width: 100%;
   max-width: 1600px;
-  min-height: clamp(6rem, 34vw, 26rem);
+  min-height: clamp(4.5rem, 25vw, 26rem);
   margin: clamp(1rem, 3vw, 2.5rem) 0 0;
   margin-inline: auto;
   padding-inline: clamp(8px, 2vw, 40px);
@@ -242,31 +242,60 @@ section[id], footer[id] { scroll-margin-top: 0; }
   transform: translateX(-50%) scale(.94);
   animation: footer-wordmark-glow 18s ease-in-out infinite;
 }
-.footer-wordmark-image {
+.footer-wordmark-type {
   position: relative;
-  display: block;
   width: 100%;
-  height: auto;
-  filter: drop-shadow(0 0 18px rgba(74, 222, 128, .16));
+  margin: 0;
+  color: transparent;
+  background-image: repeating-linear-gradient(90deg,
+    #bfff00 0%, #bfff00 3.5%, #10c87c 5%, #10c87c 8.5%, #35d7f2 10%, #35d7f2 13.5%,
+    #387bff 15%, #387bff 18.5%, #b987ff 20%, #b987ff 23.5%, #bfff00 25%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 20vw, 20rem);
+  font-weight: 800;
+  letter-spacing: -.065em;
+  line-height: .94;
+  text-align: center;
+  white-space: nowrap;
+  filter: drop-shadow(0 0 14px rgba(74, 222, 128, .12));
+  animation: footer-wordmark-colors 30s linear infinite;
 }
-.footer-wordmark::after {
+.footer-wordmark-type::after {
   position: absolute;
-  inset: 0 clamp(8px, 2vw, 40px);
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(105deg, rgba(191,255,0,.24), rgba(16,200,124,.2), rgba(53,215,242,.22), rgba(56,123,255,.2), rgba(185,135,255,.24), rgba(191,255,0,.24));
-  background-size: 250% 100%;
-  mask: url("/brand/qubs-ai-logo.png") center / 100% 100% no-repeat;
-  -webkit-mask: url("/brand/qubs-ai-logo.png") center / 100% 100% no-repeat;
-  animation: footer-logo-colour-run 26s linear infinite;
+  inset: 0;
+  content: attr(data-text);
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(105deg, transparent 39%, rgba(255,255,255,.04) 45%, rgba(222,255,255,.5) 50%, rgba(255,255,255,.06) 55%, transparent 61%);
+  background-size: 260% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  opacity: .55;
+  animation: footer-wordmark-sweep 12s ease-in-out infinite alternate;
 }
-@keyframes footer-logo-colour-run { to { background-position: 100% 50%; } }
+@keyframes footer-wordmark-colors {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes footer-wordmark-sweep {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
 @keyframes footer-wordmark-glow {
   0%, 100% { opacity: .3; transform: translateX(-54%) scale(.92); }
   50% { opacity: .65; transform: translateX(-46%) scale(1.08); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .footer-wordmark::before, .footer-wordmark::after { animation: none !important; }
+  .footer-wordmark-type { background-position: 50% 50%; }
+  .footer-wordmark-type::after { display: none; }
+  .footer-wordmark-type, .footer-wordmark-type::after,
+  .footer-wordmark::before { animation: none !important; }
 }
 
 @utility container-x {
